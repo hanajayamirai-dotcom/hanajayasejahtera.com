@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CV Hanajaya Sejahtera</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0b0f19;
+  color: white;
+  scroll-behavior: smooth;
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  z-index: 1000;
+}
+nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #000, #001f3f);
+  text-align: center;
+}
+.hero h1 {
+  font-size: 40px;
+  color: #00c3ff;
+}
+.hero p {
+  color: #ccc;
+}
+.btn {
+  margin-top: 20px;
+  padding: 12px 25px;
+  background: #00c3ff;
+  color: black;
+  border-radius: 30px;
+  text-decoration: none;
+}
+
+/* SECTION */
+.section {
+  padding: 80px 20px;
+  text-align: center;
+}
+.section h2 {
+  color: #00c3ff;
+}
+
+/* SERVICES */
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+.card {
+  background: #111827;
+  padding: 20px;
+  width: 250px;
+  border-radius: 15px;
+  transition: 0.4s;
+}
+.card:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+
+/* GALLERY */
+.gallery img {
+  width: 250px;
+  margin: 10px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+.gallery img:hover {
+  transform: scale(1.1);
+}
+
+/* CONTACT */
+.contact {
+  background: #111827;
+  display: inline-block;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+/* WA BUTTON */
+.wa-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25D366;
+  padding: 15px;
+  border-radius: 50%;
+  font-size: 20px;
+  text-decoration: none;
+  animation: bounce 2s infinite;
+}
+
+/* BOUNCE */
+@keyframes bounce {
+  0%,20%,50%,80%,100% {transform: translateY(0);}
+  40% {transform: translateY(-10px);}
+  60% {transform: translateY(-5px);}
+}
+
+/* FADE ANIMATION */
+.fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s;
+}
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div><strong>Hanajaya</strong></div>
+  <div>
+    <a href="#about">About</a>
+    <a href="#layanan">Layanan</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#kontak">Kontak</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>CV HANAJAYA SEJAHTERA</h1>
+  <p>Solusi Profesional & Terpercaya</p>
+  <a href="https://wa.me/6282133783406" class="btn">Hubungi Kami</a>
+</div>
+
+<!-- ABOUT -->
+<div class="section fade" id="about">
+  <h2>Tentang Kami</h2>
+  <p>Kami adalah perusahaan yang bergerak di bidang konstruksi, pengadaan, dan jasa profesional lainnya.</p>
+</div>
+
+<!-- LAYANAN -->
+<div class="section fade" id="layanan">
+  <h2>Layanan</h2>
+  <div class="services">
+    <div class="card">Konstruksi</div>
+    <div class="card">Pengadaan</div>
+    <div class="card">Konsultasi</div>
+  </div>
+</div>
+
+<!-- GALERI -->
+<div class="section fade" id="galeri">
+  <h2>Galeri</h2>
+  <div class="gallery">
+    <img src="https://via.placeholder.com/250">
+    <img src="https://via.placeholder.com/250">
+    <img src="https://via.placeholder.com/250">
+  </div>
+</div>
+
+<!-- KONTAK -->
+<div class="section fade" id="kontak">
+  <h2>Kontak</h2>
+  <div class="contact">
+    <p>NPWP: 02.456.838.8-517.000</p>
+    <p>HP: 0821 3378 3406</p>
+    <p>Email: hanajaya.mirai@gmail.com</p>
+  </div>
+</div>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/6282133783406?text=Halo%20CV%20Hanajaya" class="wa-button">💬</a>
+
+<!-- SCRIPT -->
+<script>
+const faders = document.querySelectorAll('.fade');
+window.addEventListener('scroll', () => {
+  faders.forEach(el => {
+    if(el.getBoundingClientRect().top < window.innerHeight - 50){
+      el.classList.add('show');
+    }
+  });
+});
+
+/* AUTO POPUP WA setelah 5 detik */
+setTimeout(() => {
+  window.open("https://wa.me/6282133783406?text=Halo%20CV%20Hanajaya", "_blank");
+}, 5000);
+</script>
+
+</body>
+</html>
